@@ -1,0 +1,59 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom, DESIGN.md · signature: the ground line */
+/* Pages of lane l1: list filter, grave page, card entry, cemeteries, rules. Shared parts are in styles/friedhof.css. */
+.grave-filter .search { flex: 1 1 22rem; }
+.grave-filter .select { flex: 0 1 15rem; width: auto; }
+
+.grave > section, .grave > .two { margin-top: var(--s-7); }
+/* Both columns begin on one line. */
+.grave-people > section { margin-top: 0; }
+.grave-people h2 { margin: 0; }
+.grave > .until { margin-top: 0; }
+.grave > section > h2 { margin-bottom: var(--s-2); }
+.grave > .alert { margin-top: var(--s-5); }
+/* The parts of other lanes render nothing when they have nothing to say. */
+.grave > .two:empty { display: none; }
+.grave-note { max-width: 62ch; white-space: pre-line; }
+.grave-delete { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.grave-delete p { margin: 0 0 var(--s-3); color: var(--ink-2); }
+
+.grave-files > li { grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); }
+.grave-files img, .file-icon { width: 72px; height: 72px; object-fit: cover; background: var(--surface-sunk); }
+.file-icon { display: grid; place-items: center; color: var(--ink-2); }
+.grave-files a { display: inline-block; padding-block: var(--s-1); font-weight: 600; overflow-wrap: anywhere; }
+.grave-files small { display: block; color: var(--ink-2); font-size: var(--text-sm); }
+.grave-upload { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
+
+.card-entry { max-width: 60rem; display: grid; gap: var(--s-6); }
+.card-burials { min-width: 0; margin: 0; padding: 0; border: 0; }
+.card-burials legend { padding: 0; margin-bottom: var(--s-3); font-weight: 600; }
+.card-burial { display: grid; grid-template-columns: 1.3fr 1.3fr 1.4fr 1.1fr 5rem var(--control-h); gap: var(--s-3); align-items: start; padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.card-burial .icon-btn { margin-top: calc(var(--text-sm) * 1.5 + var(--s-1)); }
+.card-more summary { min-height: var(--control-h); display: flex; align-items: center; gap: var(--s-2); color: var(--accent); font-weight: 600; cursor: pointer; }
+.card-more summary::before { content: '+'; font-size: var(--text-lg); line-height: 1; }
+.card-more[open] summary::before { content: '\2212'; }
+.rows > .recent { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 15rem; align-items: center; }
+.recent a { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .card-burial { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .card-burial .icon-btn { margin-top: auto; }
+  .rows > .recent { grid-template-columns: minmax(0, 1fr); }
+  .grave-files > li { grid-template-columns: 72px minmax(0, 1fr); }
+  .grave-files .btn { grid-column: 2; justify-self: start; }
+  .grave-filter .select { flex: 1 1 100%; }
+}
+
+/* ---------- /friedhoefe ---------- */
+.cemetery + .cemetery { margin-top: var(--s-8); }
+.cemetery-facts { margin: 0 0 var(--s-5); color: var(--ink-2); max-width: 80ch; }
+.cemetery-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.cemetery-parts h3 { margin-bottom: var(--s-3); font-size: var(--text-lg); }
+.plan-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-block: var(--s-3); }
+.cemetery-parts .small { margin-top: var(--s-2); font-size: var(--text-sm); }
+.counts > li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; justify-items: stretch; gap: var(--s-4); padding-block: var(--s-3); }
+.counts > .wide { grid-template-columns: minmax(0, 1fr); }
+.counts small { display: block; color: var(--ink-2); font-size: var(--text-sm); }
+.counts .linklike { color: var(--accent); min-height: 28px; }
+.add-line { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); margin-top: var(--s-4); }
+.add-line .field { flex: 1 1 11rem; }
+@media (max-width: 1000px) { .cemetery-parts { grid-template-columns: minmax(0, 1fr); } }

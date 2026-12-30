@@ -1,0 +1,56 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom, DESIGN.md · signature: the ground line */
+/* Lane l3: deadlines, the page of the right, the clearing. Tokens only. */
+.right-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+.right-page > .page-head { margin-bottom: 0; }
+.right-page > [aria-live]:empty { display: none; }
+.right-page section > h2 { margin-bottom: 0; }
+.prose, .part-none { margin-top: var(--s-3); max-width: 62ch; color: var(--ink-2); }
+/* After "saved" inside a section of the grave page. */
+.part-note > .alert { margin-top: var(--s-3); }
+/* What cannot be taken back: outline in red and the exact verb, never the filled button (DESIGN.md). */
+.btn-final { border-color: var(--danger); }
+.actions-row > .full { flex-basis: 100%; }
+
+.deadline-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 18rem)); gap: var(--s-4); margin-bottom: var(--s-6); }
+
+.extend .form { margin-top: var(--s-4); gap: var(--s-5); }
+.years-field, .day-field { max-width: 26rem; }
+.years-field .input { max-width: 7rem; }
+
+/* History and steps: day at the left, what happened beside it. */
+.right-log { margin: var(--s-3) 0 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.right-log > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.right-log time { font-variant-numeric: tabular-nums; }
+.right-log p { max-width: 62ch; overflow-wrap: anywhere; }
+.right-log .muted { font-size: var(--text-sm); }
+.right-log .pre { white-space: pre-line; }
+.right-history { margin-top: var(--s-5); }
+.right-history > summary { min-height: var(--control-h); display: list-item; align-content: center; cursor: pointer; font-weight: 600; }
+.add-file { display: inline-block; margin-top: var(--s-1); }
+.add-file .linklike { display: inline-flex; align-items: center; min-height: 32px; }
+.add-file input:focus-visible { outline: none; }
+.add-file:has(input:focus-visible) .linklike { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.clear-checks { margin: var(--s-3) 0 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.clear-checks > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.clear-checks svg { margin-top: 2px; }
+.clear-checks [data-result='ok'] { color: var(--ink-2); }
+.clear-checks [data-result='missing'], .clear-checks [data-result='warning'] { font-weight: 600; }
+.clear-checks [data-result='missing'] svg, .clear-checks [data-result='warning'] svg { color: var(--warn); }
+
+.person-pick { display: grid; gap: var(--s-2); }
+.person-pick > p:empty { display: none; }
+.person-pick > .linklike { justify-self: start; min-height: 32px; }
+.pick-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); max-height: 18rem; overflow-y: auto; }
+.pick-list button { display: grid; width: 100%; min-height: var(--control-h); padding: var(--s-2) var(--s-3); align-content: center; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.pick-list button:hover { background: var(--surface-sunk); }
+.pick-list span { color: var(--ink-2); font-size: var(--text-sm); }
+.picked { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); min-height: var(--control-h); }
+.new-person { display: grid; gap: var(--s-4); min-width: 0; margin: 0; padding: 0; border: 0; }
+.new-person legend { padding: 0; margin-bottom: var(--s-3); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .deadline-filters { grid-template-columns: minmax(0, 1fr); }
+  .right-log > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+  .right-page .actions-row .btn { flex: 1 1 100%; }
+}

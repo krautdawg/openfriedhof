@@ -1,0 +1,138 @@
+/* The product's own parts, taken from docs/design/prototypes (erdlinie.css, app.css) and shared by every page of the
+   cemetery office. A lane that needs more puts a CSS file next to its page and imports it there. */
+
+/* ---------- The ground line: a grave in section ---------- */
+/* Above the line the right of use (heather), below it one row per burial (earth), all on one time axis (--a, --b, --now in
+   per cent). Dashed above the line: the right is too short. Dashed on both sides: a date is unknown. */
+.s { position: relative; }
+.s-line { position: relative; z-index: 1; height: var(--line-w); background: var(--ink); }
+.s-row, .s-bars { position: relative; }
+.s-bars, .s-empty { height: var(--bar-h); }
+.s-line ~ .s-row .s-bars { margin-bottom: 4px; }
+.s-bar { position: absolute; inset-block: 0; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); }
+.s-bar.right, .k.right { background: var(--recht); }
+.s-bar.rest, .k.rest { background: var(--ruhe); }
+.s-bar.added { border: 2px solid var(--recht); border-bottom: 0; background: var(--accent-soft); }
+.s-bar.gap { border: 2px dashed var(--warn); border-bottom: 0; border-left: 0; }
+.s-bar.unknown, .k.unknown { border: 2px dashed var(--ink-3); border-inline: 0; }
+/* Runs out of the axis: the end is cut open in steps, never a straight edge like a date. */
+.s-bar.endless { clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%, 100% 100%, 0 100%); }
+.s-line ~ .s-row .unknown { border-top: 0; }
+.s-row:has(+ .s-line) .unknown { border-bottom: 0; }
+.s-ts { position: absolute; inset: 0; z-index: 1; }
+.s-t { position: absolute; inset-block: 0; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); display: flex; align-items: center; padding-inline: var(--s-3); font-size: var(--text-sm); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.s-t.late { padding-left: var(--s-6); }
+.s-t.right { color: var(--recht-ink); }
+.s-t.rest { color: var(--ruhe-ink); }
+.s-t.added, .s-t.unknown { color: var(--ink); }
+.s-t.gap { color: var(--warn); }
+.s-axis { position: relative; height: 28px; margin-top: var(--s-2); color: var(--ink-2); font-size: var(--text-xs); line-height: 28px; }
+.s-axis span { position: absolute; left: calc(var(--a) * 1%); transform: translateX(-50%); }
+.s-axis .first { transform: none; }
+.s-axis .s-now { color: var(--ink); font-weight: 600; }
+/* Today: one vertical mark through all rows. */
+.s::after { content: ''; position: absolute; z-index: 2; inset-block: -4px; left: calc(var(--now) * 1%); width: 2px; background: var(--ink); }
+.s:has(.s-axis)::after { inset-block: -10px 30px; box-shadow: 0 0 0 1px var(--ground); }
+.s--sm { --bar-h: var(--bar-h-sm); --line-w: 2px; }
+.s-key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); color: var(--ink-2); font-size: var(--text-sm); }
+.s-key span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.k { width: 28px; height: 12px; }
+@media screen and (max-width: 900px) {
+  /* Labels stand between the bars here, so today marks the bars only. */
+  .s:not(.s--sm):has(.s-axis)::after { display: none; }
+  .s:not(.s--sm):has(.s-axis) .s-bars::after { content: ''; position: absolute; z-index: 2; inset-block: -3px; left: calc(var(--now) * 1%); width: 2px; background: var(--ink); box-shadow: 0 0 0 1px var(--ground); }
+  .s:not(.s--sm) { --bar-h: 24px; }
+  .s-ts { position: static; display: grid; }
+  .s-t, .s-t.late { position: static; width: auto; padding: var(--s-1) 0; white-space: normal; }
+  .s-t.right { color: var(--recht); }
+  .s-t.rest { color: var(--ruhe); }
+  .s-axis span:nth-child(even):not(.s-now), .s-axis .near { display: none; }
+}
+
+/* A state as icon plus word */
+.state { display: inline-flex; align-items: flex-start; gap: var(--s-2); color: var(--ink-2); font-weight: 600; line-height: 1.3; }
+.state > svg { flex: none; }
+.state--gap, .state--expired, .state--unclear { color: var(--warn); }
+
+/* ---------- Lists of graves ---------- */
+/* What needs a person first: grave, what is wrong, why, drawing, one button. Only the first row has the filled one. */
+.urgent { margin: 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.urgent > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 17rem; gap: var(--s-5); align-items: center; padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+.urgent .nr { align-self: start; min-height: 32px; font: 600 var(--text-xl)/1.2 var(--font-display); white-space: nowrap; }
+.urgent .what h3 { font-size: var(--text-lg); }
+.urgent .what p { margin-top: var(--s-1); color: var(--ink-2); max-width: 62ch; }
+.urgent .what .s { margin-top: var(--s-4); }
+/* All graves on one axis. */
+.graves { width: 100%; border-collapse: collapse; }
+.graves th, .graves td { padding: 0 var(--s-5) 0 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; }
+.graves thead th { padding-block: var(--s-2); border-bottom: 3px solid var(--ink); color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; vertical-align: bottom; white-space: nowrap; }
+.graves tbody th { width: 13.5rem; padding-block: var(--s-3); }
+.graves tbody th a { display: inline-flex; align-items: center; min-height: 28px; font-weight: 600; }
+.graves small { display: block; color: var(--ink-2); font-size: var(--text-sm); line-height: 1.3; }
+.graves .n { white-space: nowrap; }
+.graves td:last-child, .graves thead th:last-child { width: 12rem; padding-right: 0; }
+.graves tbody td:last-child { padding-block: var(--s-2); }
+.graves .ax { min-width: 260px; }
+.graves td.ax { position: relative; height: 72px; }
+.graves td.ax .s::after { inset-block: -40px; }
+.graves tbody tr:first-child td.ax .s::after { top: -20px; }
+.graves tbody tr:last-child td.ax .s::after { bottom: -22px; }
+.s-only-axis .s-row, .s-only-axis .s-line, .s-only-axis .s::after { display: none; }
+.s-only-axis .s-axis { margin: 0; }
+.only-sm { display: none; }
+
+/* ---------- Grave page and entries ---------- */
+/* The last protected day is the largest thing on the page. */
+.until h2 span { display: block; margin-top: var(--s-1); font-size: var(--text-date); line-height: 1.05; word-spacing: 0.08em; }
+.until p { margin: var(--s-3) 0 var(--s-6); color: var(--ink-2); max-width: 62ch; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7); }
+.rows { margin: var(--s-3) 0 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.rows > li { display: grid; justify-items: start; gap: var(--s-1); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.rows > li > b { font-size: var(--text-lg); font-weight: 600; }
+/* How a day came about: date plus period, source, result. */
+.calc { color: var(--ink-2); }
+.calc b { color: var(--ink); white-space: nowrap; }
+.reckon dl { margin: var(--s-3) 0 0; border-top: 3px solid var(--ink); }
+.reckon dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.reckon dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.reckon .total { border-top: 3px solid var(--ink); }
+.reckon .total dd { font: 600 var(--text-xl)/1.2 var(--font-display); }
+.reckon-hint { margin-top: var(--s-3); color: var(--ink-2); font-size: var(--text-sm); max-width: 75ch; }
+.stepbar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-2); margin: 0 0 var(--s-6); padding: 0; list-style: none; }
+.stepbar li { display: flex; align-items: center; gap: var(--s-2); padding-top: var(--s-2); border-top: 3px solid var(--line-strong); color: var(--ink-2); }
+.stepbar .done { border-color: var(--ink); }
+.stepbar [aria-current] { border-top-width: 6px; border-color: var(--accent); color: var(--ink); font-weight: 600; }
+/* Radio buttons as joined fields */
+.seg { display: flex; flex-wrap: wrap; min-width: 0; margin: 0; padding: 0; border: 0; }
+.seg legend { padding: 0; margin-bottom: var(--s-2); font-weight: 600; }
+.seg label { position: relative; }
+.seg label + label { margin-left: -1px; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span { display: inline-flex; align-items: center; min-height: var(--control-h); padding: 0 var(--s-5); border: 1px solid var(--line-strong); background: var(--surface); }
+.seg input:hover + span { background: var(--surface-sunk); }
+.seg input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--ink-inverse); font-weight: 600; }
+.seg input:focus-visible + span { position: relative; z-index: 1; outline: 3px solid var(--focus); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .urgent > li { grid-template-columns: 7rem minmax(0, 1fr); }
+  .urgent .btn { grid-column: 2; justify-self: start; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .urgent > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .urgent .btn { grid-column: 1; justify-self: stretch; margin-top: var(--s-3); }
+  .graves, .graves tbody { display: block; }
+  .graves thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .graves { margin-top: var(--s-2); border-top: 3px solid var(--ink); }
+  .graves tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); align-items: start; padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+  .graves tbody th, .graves tbody td, .graves td:last-child { width: auto; padding: 0; border: 0; }
+  .graves td.ax { grid-area: 2 / 1 / 3 / 3; min-width: 0; height: auto; margin-block: var(--s-3); }
+  .graves tbody tr td.ax .s::after, .graves tbody tr:first-child td.ax .s::after, .graves tbody tr:last-child td.ax .s::after { inset-block: -6px; }
+  .graves td:last-child { grid-area: 1 / 2; max-width: 11rem; padding-top: 2px; }
+  .graves .n { grid-area: 3 / 1 / 4 / 3; color: var(--ink-2); }
+  .only-sm { display: inline; }
+  .stepbar li { display: block; font-size: var(--text-xs); }
+  .stepbar svg { display: none; }
+  .reckon .total { flex-wrap: wrap; }
+  .reckon .total dd { margin-left: auto; }
+}

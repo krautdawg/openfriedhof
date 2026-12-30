@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Banner of the README, the plugin and the preview pictures (GitHub, landing page). Colours from ../tokens.css; render with render.mjs. The dates are the worked example of the landing page. -->
+<html lang="de"><meta charset="utf-8"><title>Banner</title>
+<style>
+@font-face{font-family:Piazzolla;src:url(../fonts/piazzolla-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Hanken;src:url(../fonts/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
+:root{--ground:light-dark(#eeedf1,#161214);--ink:light-dark(#221b1d,#f2ecee);--ink-2:light-dark(#4a4044,#cdc1c6);--recht:light-dark(#84295f,#eba9cb);--recht-ink:light-dark(#fcfbfd,#3a0c27);--ruhe:light-dark(#624a3c,#cdae96);--warn:light-dark(#8a4200,#f5b471);--rail:light-dark(#38281f,#2c2019);--rail-ink:light-dark(#f5eee9,#f3ebe6);--rail-muted:light-dark(#d3c3b8,#cfbfb4);--rest:light-dark(#dcbca2,#cdae96);color-scheme:light}
+.dark{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{--x:64px;height:100vh;display:grid;grid-template-rows:1fr auto auto;background:var(--ground);color:var(--ink);font:400 21px/1.4 Hanken,sans-serif;overflow:hidden}
+.top{padding:36px var(--x) 0}
+.mark{display:flex;align-items:center;gap:12px;font:700 26px/1 Piazzolla,serif}
+.mark svg{width:34px}.o{fill:var(--recht)}.u{fill:var(--ruhe)}
+h1{font:600 64px/1.02 Piazzolla,serif;letter-spacing:-.02em;word-spacing:.04em;margin:20px 0 10px;text-wrap:balance}
+.sub{color:var(--ink-2)}
+.over,.under{position:relative;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.over{display:flex;height:52px;border-bottom:4px solid var(--ink)}
+.right{width:42%;padding-left:var(--x);background:var(--recht);color:var(--recht-ink);line-height:48px}
+.gap{width:46%;padding-left:20px;border:3px dashed var(--warn);border-width:3px 3px 0 0;color:var(--warn);line-height:45px}
+.under{background:var(--rail);color:var(--rail-ink);padding-bottom:26px}
+.rest{width:88%;height:44px;padding-left:var(--x);background:var(--rest);color:#2c2019;line-height:44px}
+.date{display:flex;justify-content:space-between;align-items:baseline;width:88%;padding:16px 0 0 var(--x);color:var(--rail-muted);font-weight:400}
+.date b{color:var(--rail-ink);font:600 40px/1 Piazzolla,serif;letter-spacing:-.015em;word-spacing:.08em}
+.compact{--x:32px;font-size:20px}.compact .right{width:49%}.compact .gap{width:39%;padding-left:16px}.compact .top{padding-top:26px}.compact h1{font-size:46px;margin:14px 0 0}.compact .sub{display:none}.compact .date span{display:none}.compact .date b{font-size:34px}.compact .under{padding-bottom:22px}
+.social{font-size:26px}.social .top{padding-top:52px}.social .mark{font-size:34px}.social .mark svg{width:44px}.social h1{font-size:84px;margin:28px 0 16px}.social .over{height:72px}.social .right{line-height:68px}.social .gap{line-height:65px}.social .rest{height:64px;line-height:64px}.social .date b{font-size:56px}.social .under{padding-bottom:40px}
+</style>
+<body>
+<div class="top">
+  <div class="mark"><svg viewBox="0 0 32 32"><path class="o" d="M16 2a14 14 0 0 1 13.900 12.300h-5.100a8.900 8.900 0 0 0-17.600 0H2.100A14 14 0 0 1 16 2z"/><path class="u" d="M2.100 17.700h27.800a14 14 0 0 1-27.800 0z"/></svg>OpenFriedhof</div>
+  <h1>Wie lange ist dieses Grab geschützt?</h1>
+  <p class="sub">Quelloffene Friedhofsverwaltung für Kirchengemeinden und kleine Kommunen.</p>
+</div>
+<div class="over"><p class="right">Nutzungsrecht bis 14.05.2031</p><p class="gap">Hier fehlen 14 Jahre</p></div>
+<div class="under"><p class="rest">Ruhezeit einer Urne, 20 Jahre</p><p class="date"><span>Beispiel, alle Angaben erfunden</span><b>bis 10. März 2046</b></p></div>
+<script>const p=new URLSearchParams(location.search);document.body.className=p.get('v');document.documentElement.className=p.get('theme')
+if(p.get('lang')==='en'){document.documentElement.lang='en';for(const [q,t] of [['h1','How long is this grave protected?'],['.sub','Open-source cemetery administration for parishes and small municipalities.'],['.right','Right of use until 14 May 2031'],['.gap','14 years are missing here'],['.rest','Rest period of an urn, 20 years'],['.date span','Example, all details invented'],['.date b','until 10 March 2046']])document.querySelector(q).textContent=t}</script>
+</body></html>

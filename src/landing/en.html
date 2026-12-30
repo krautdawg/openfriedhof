@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFriedhof: cemetery administration for small operators</title>
+<meta name="description" content="Open-source cemetery administration for parishes and small municipalities in Germany. It works out how long a grave is protected and writes the fee notice.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openfriedhof.saas-killer.com/">
+<link rel="alternate" hreflang="de" href="https://openfriedhof.saas-killer.de/">
+<link rel="alternate" hreflang="en" href="https://openfriedhof.saas-killer.com/">
+<link rel="alternate" hreflang="x-default" href="https://openfriedhof.saas-killer.de/">
+<link rel="icon" href="/app/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app/assets/landing.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="OpenFriedhof">
+<meta property="og:title" content="How long is this grave protected?">
+<meta property="og:description" content="Open-source cemetery administration for parishes and small municipalities in Germany. It works out how long a grave is protected and writes the fee notice.">
+<meta property="og:url" content="https://openfriedhof.saas-killer.com/">
+<meta property="og:image" content="https://openfriedhof.saas-killer.com/landing/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="container top"><a class="wordmark" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="o" d="M16 2a14 14 0 0 1 13.900 12.300h-5.100a8.900 8.900 0 0 0-17.600 0H2.100A14 14 0 0 1 16 2z"/><path class="u" d="M2.100 17.700h27.800a14 14 0 0 1-27.800 0z"/></svg>OpenFriedhof</a><nav aria-label="Page"><a href="https://github.com/krautdawg/openfriedhof">Source code</a><a href="/?lang=de" hreflang="de" lang="de">Deutsch</a></nav></header>
+<main id="main">
+<section class="hero">
+  <div class="container hero-text">
+    <h1>How long is this grave protected?</h1>
+    <div class="hero-do"><p class="lead">OpenFriedhof works it out for you. For parishes and small municipalities in Germany.</p><a class="btn btn--primary" href="/app/">Open the demo</a><p class="aside">No sign-up, invented data.</p></div>
+  </div>
+  <div class="hero-over"><div class="container"><div class="hx">
+    <p class="ht right" style="--a:0;--b:23.53">Right of use until 14 May 2031</p><p class="ht gap" style="--a:23.53;--b:90.90">14 years and 300 days are missing here</p>
+    <i class="hb right" style="--a:0;--b:23.53"></i><i class="hb gap" style="--a:23.53;--b:90.90"></i>
+  </div></div></div>
+  <div class="hero-under earth"><div class="container"><div class="hx">
+    <i class="hb rest" style="--a:0;--b:90.90"></i>
+    <div class="answer" style="--a:0;--b:90.90"><p>Urn, buried on 10 March 2026, rest period 20 years<br>Example, all details invented</p><p class="date">until 10 March 2046</p></div>
+  </div></div></div>
+</section>
+
+<section class="container part try">
+  <div class="head"><h2>A grave runs on two clocks</h2><p>Above the line is the family’s right of use, below it the rest period of the dead. A grave is cleared only when both have ended.</p></div>
+  <fieldset class="seg"><legend>What is buried in grave A/01/01?</legend><label><input type="radio" name="art" id="k-urn" checked><span>Urn, 20 years</span></label><label><input type="radio" name="art" id="k-coffin"><span>Coffin, 25 years</span></label></fieldset>
+  <div class="v v-urn">
+    <div class="s" role="group" aria-label="Grave A/01/01: right of use until 14 May 2031, last rest period until 10 March 2046" style="--now:50.36">
+      <div class="s-row"><div class="s-ts"><span class="s-t right" style="--a:2.63;--b:60.32">Right of use until 14 May 2031</span><span class="s-t gap" style="--a:60.32;--b:88.82">missing: 14 years, 300 days</span></div><div class="s-bars" aria-hidden="true"><i class="s-bar right" style="--a:2.63;--b:60.32"></i><i class="s-bar gap" style="--a:60.32;--b:88.82"></i></div></div>
+      <div class="s-line"></div>
+      <div class="s-row"><div class="s-bars" aria-hidden="true"><i class="s-bar rest" style="--a:2.63;--b:50.71"></i></div><div class="s-ts"><span class="s-t rest" style="--a:2.63;--b:50.71">Otto Beispiel, coffin, until 15 May 2026</span></div></div>
+      <div class="s-row"><div class="s-bars" aria-hidden="true"><i class="s-bar rest" style="--a:50.36;--b:88.82"></i></div><div class="s-ts"><span class="s-t rest late" style="--a:50.36;--b:88.82">Urn, until 10 March 2046</span></div></div>
+      <div class="s-axis" aria-hidden="true"><span style="--a:0.00;--b:0.00" class="first">2000</span><span style="--a:19.23;--b:19.23">2010</span><span style="--a:38.46;--b:38.46" class="near">2020</span><span style="--a:57.69;--b:57.69" class="near">2030</span><span style="--a:76.92;--b:76.92">2040</span><span style="--a:96.16;--b:96.16">2050</span><span class="s-now" style="--a:50.36;--b:50.36">Burial</span></div>
+    </div>
+    <p class="sum"><b>15 years</b> more right of use, <span>times 2 places, times €30, makes</span> <b>€900</b></p>
+  </div>
+  <div class="v v-coffin">
+    <div class="s" role="group" aria-label="Grave A/01/01: right of use until 14 May 2031, last rest period until 10 March 2051" style="--now:50.36">
+      <div class="s-row"><div class="s-ts"><span class="s-t right" style="--a:2.63;--b:60.32">Right of use until 14 May 2031</span><span class="s-t gap" style="--a:60.32;--b:98.44">missing: 19 years, 300 days</span></div><div class="s-bars" aria-hidden="true"><i class="s-bar right" style="--a:2.63;--b:60.32"></i><i class="s-bar gap" style="--a:60.32;--b:98.44"></i></div></div>
+      <div class="s-line"></div>
+      <div class="s-row"><div class="s-bars" aria-hidden="true"><i class="s-bar rest" style="--a:2.63;--b:50.71"></i></div><div class="s-ts"><span class="s-t rest" style="--a:2.63;--b:50.71">Otto Beispiel, coffin, until 15 May 2026</span></div></div>
+      <div class="s-row"><div class="s-bars" aria-hidden="true"><i class="s-bar rest" style="--a:50.36;--b:98.44"></i></div><div class="s-ts"><span class="s-t rest late" style="--a:50.36;--b:98.44">Coffin, until 10 March 2051</span></div></div>
+      <div class="s-axis" aria-hidden="true"><span style="--a:0.00;--b:0.00" class="first">2000</span><span style="--a:19.23;--b:19.23">2010</span><span style="--a:38.46;--b:38.46" class="near">2020</span><span style="--a:57.69;--b:57.69" class="near">2030</span><span style="--a:76.92;--b:76.92">2040</span><span style="--a:96.16;--b:96.16">2050</span><span class="s-now" style="--a:50.36;--b:50.36">Burial</span></div>
+    </div>
+    <p class="sum"><b>20 years</b> more right of use, <span>times 2 places, times €30, makes</span> <b>€1,200</b></p>
+  </div>
+  <p class="aside">In this invented statute, more than half a year counts as a full year. You enter rest periods, rounding and fees from your own statute.</p>
+</section>
+
+<section class="container part states">
+  <h2>Unclear never means free</h2>
+  <ul>
+    <li><b class="st">running</b><div class="s" aria-hidden="true" style="--now:15"><div class="s-row"><div class="s-bars"><i class="s-bar right" style="--a:0;--b:82"></i></div></div><div class="s-line"></div><div class="s-row"><div class="s-bars"><i class="s-bar rest" style="--a:0;--b:65"></i></div></div></div><p>The right covers the rest period.</p></li>
+    <li><b class="st">gap</b><div class="s" aria-hidden="true" style="--now:15"><div class="s-row"><div class="s-bars"><i class="s-bar right" style="--a:0;--b:32"></i><i class="s-bar gap" style="--a:32;--b:75"></i></div></div><div class="s-line"></div><div class="s-row"><div class="s-bars"><i class="s-bar rest" style="--a:0;--b:75"></i></div></div></div><p>The rest period lasts longer than the right.</p></li>
+    <li><b class="st">unclear</b><div class="s" aria-hidden="true" style="--now:15"><div class="s-row"><div class="s-bars"><i class="s-bar unknown" style="--a:0;--b:100"></i></div></div><div class="s-line"></div><div class="s-row"><div class="s-bars"><i class="s-bar unknown" style="--a:0;--b:100"></i></div></div></div><p>A date is missing. Nobody is offered this grave.</p></li>
+    <li><b class="st">free</b><div class="s" aria-hidden="true" style="--now:15"><div class="s-row s-empty"></div><div class="s-line"></div><div class="s-row s-empty"></div></div><p>Nobody rests here, no right is running.</p></li>
+  </ul>
+  <p class="s-key"><span><i class="k right"></i>Right of use</span><span><i class="k rest"></i>Rest period</span><span><i class="k unknown"></i>Date missing</span><span>The upright mark is today.</span></p>
+</section>
+
+<section class="container part view">
+  <div class="head"><h2>First, what cannot wait</h2><p>You open the app twice a month? Then the top of the page says which graves need you now, and why. If you like, a mail arrives on Mondays.</p></div>
+  <figure><picture><source srcset="/landing/img/uebersicht-390-en-dark.webp" media="(max-width: 700px) and (prefers-color-scheme: dark)" width="780" height="1688"><source srcset="/landing/img/uebersicht-390-en.webp" media="(max-width: 700px)" width="780" height="1688"><source srcset="/landing/img/uebersicht-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="/landing/img/uebersicht-en.webp" alt="Overview of the app: graves with open deadlines, each with a reason, a drawing and the next step. All details invented." width="1920" height="1350" loading="lazy"></picture></figure>
+</section>
+
+<section class="earth part paper"><div class="container">
+  <figure><img src="/landing/img/bescheid.webp" alt="German fee notice with a drawing of the periods, the working and the amount. All details invented, watermark DEMO." width="1191" height="1684" loading="lazy"></figure>
+  <div class="paper-text"><h2>The notice shows its working</h2><p>Years, places, amount: it is all on the paper. You write the legal basis and the instructions on remedies yourself; no notice goes out without them. Papers are in German, on your letterhead.</p><a href="/landing/beispiel-bescheid.pdf">View an example as a PDF (German)</a></div>
+</div></section>
+
+<section class="container part import">
+  <div class="head"><h2>Your Excel list is the start</h2><p>CSV, XLSX or ODS. You see everything first and can take the whole import back as long as nobody has worked on with it.</p></div>
+  <table><thead><tr><th scope="col">In your list</th><th scope="col">In the app</th></tr></thead><tbody>
+    <tr><td>c02/08-11</td><td>stays a grave number, never becomes a date</td></tr>
+    <tr><td>Probe, Hanna</td><td>becomes the holder, with first and last name</td></tr>
+    <tr><td>buried 1989</td><td>stays as written, the grave counts as unclear</td></tr>
+    <tr><td>30.6.27</td><td>becomes a question: 1927 or 2027?</td></tr>
+  </tbody></table>
+</section>
+
+<section class="container part path">
+  <h2>The whole life of a grave</h2>
+  <ol>
+    <li><b>Bury</b><span>Checklist, proof of death, register. Entries are never deleted.</span></li>
+    <li><b>Extend</b><span>Years and fee worked out, you confirm.</span></li>
+    <li><b>Charge</b><span>Issue, print, enter the payment.</span></li>
+    <li><b>Write</b><span>Letter, sign, public notice: every step with its proof.</span></li>
+    <li><b>Check</b><span>Yearly stability of the stones, with defect and deadline.</span></li>
+    <li><b>Clear</b><span>Both periods over, every step on record.</span></li>
+  </ol>
+</section>
+
+<section class="container part ways" id="gehostet">
+  <h2>Two ways to use it with real data</h2>
+  <div>
+    <article><h3>On your server</h3>
+    <p>Free and open source (AGPL-3.0), as a Docker image. Updates and backups are up to you.</p>
+    <a href="https://github.com/krautdawg/openfriedhof">Guide and source code</a></article>
+    <article><h3>Hosted</h3>
+    <p>The same app, we do updates and backups.</p>
+    <!--interest--><p>Not open for booking yet.</p>
+    <a href="%CONTACT_URL%">Tell us you are interested</a>
+    %INTEREST_NOTE%<!--/interest-->
+    <!--signup--><p><b>€15 net</b> (€17.85 with 19% VAT) per cemetery and month, cancel any month. Try it free for 30 days, no payment details.</p>
+    <a class="btn" href="%HOSTED_SIGNUP_URL%">Create an account</a>
+    <p class="aside">A Catholic parish? Ask us: you need a signed contract first. <a href="%CONTACT_URL%">Write to us</a>.</p><!--/signup--></article>
+  </div>
+</section>
+
+<section class="container part agent">
+  <h2>Your AI assistant drafts, you decide</h2>
+  <div><p>Claude and others read deadlines through <code>/mcp</code> and draft burials and notices. Only a person can register, issue or clear.</p><p>Off until you switch it on. Its provider sees what it reads.</p></div>
+</section>
+
+<section class="container part missing">
+  <h2>What is still missing</h2>
+  <dl>
+    <div><dt>Site plan</dt><dd>No plan to click on, only as a file.</dd></div>
+    <div><dt>Statutes</dt><dd>Minimum values only for eleven German states, EKBO and EKM.</dd></div>
+    <div><dt>Accounts</dt><dd>No bookkeeping, no reminder runs.</dd></div>
+  </dl>
+</section>
+</main>
+<footer class="close">
+  <div class="container close-over"><div><h2>Look around a cemetery with 35 invented graves</h2><p>Do not enter real data: the demo is open to everyone.</p></div><a class="btn btn--primary" href="/app/">Open the demo</a></div>
+  <div class="earth"><div class="container foot">
+    <p class="foot-legal">OpenFriedhof works with the rules you enter. It does not review a statute and does not replace legal advice.</p>
+    %FOOTER%
+  </div></div>
+</footer>
+</body>
+</html>

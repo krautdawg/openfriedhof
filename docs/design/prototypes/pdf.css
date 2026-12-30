@@ -1,0 +1,48 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom · one printed letter, always light · signature: the ground line, the extension drawn as an outlined bar · scope: app · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: V, an official letter should look like one; the drawing is the only device */
+/* Hallmark · waive 24b · page margins 76px and 95px are 20 mm and 25 mm · the address of this letter must sit in a DIN 5008 window envelope */
+@import url('./tokens.css');
+@import url('./erdlinie.css');
+@page { size: A4; margin: 0; }
+:root { color-scheme: light; }
+html { font-size: 14px; } /* 10.5pt */
+body { background: var(--plate); font-size: 1rem; line-height: 1.42; }
+/* DIN 5008 form B: address window from 45 mm, left 25 mm */
+.a4 { position: relative; display: flex; flex-direction: column; width: 794px; height: 1122px; margin-inline: auto; padding: 48px 76px 40px 95px; }
+.a4 p { max-width: none; }
+.a4 > p, .a4 .remedy { margin-top: 12px; }
+header { display: flex; justify-content: space-between; height: 122px; }
+.from { font: 600 1.375rem/1.25 var(--font-display); }
+.muster { color: var(--ink-2); font-size: 1rem; }
+.addr { height: 170px; font-size: 1.0714rem; }
+.back { height: 40px; padding-top: 20px; color: var(--ink-2); font-size: 0.8572rem; line-height: 1.2; }
+.addr p + p { margin-top: 12px; }
+.ref { position: absolute; top: 188px; right: 76px; width: 210px; }
+.ref div { display: grid; grid-template-columns: 76px 1fr; padding-bottom: 4px; }
+.ref dt { color: var(--ink-2); }
+h1 { font-size: 2.143rem; }
+.s { --bar-h: 32px; margin-top: 24px; }
+.s-t { font-size: 0.9286rem; }
+.small { color: var(--ink-2); font-size: 0.9286rem; }
+table { margin-top: 20px; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: baseline; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { border-bottom: 2px solid var(--ink); font-size: 0.9286rem; font-weight: 600; white-space: nowrap; }
+.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tfoot th, tfoot td { border: 0; font: 600 1.375rem/1.2 var(--font-display); }
+h2 { font: 600 1rem/1.4 var(--font-text); letter-spacing: 0; }
+.a4 .sign { margin-top: 20px; }
+footer { display: flex; justify-content: space-between; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.8572rem; }
+@media print { body { background: none; } }
+/* The HTML source read on a phone. The PDF itself is always A4. */
+@media screen and (max-width: 860px) {
+  .a4 { width: auto; height: auto; padding: 24px 20px; }
+  header, .addr, .back { height: auto; }
+  header { flex-wrap: wrap; gap: 8px 24px; }
+  .ref { position: static; width: auto; margin: 24px 0; }
+  table, thead, tbody, tfoot, tr, th, td { display: block; padding-right: 0; }
+  thead { display: none; }
+  tbody td { display: flex; justify-content: space-between; white-space: normal; }
+  tbody td::before { content: attr(data-l); }
+  footer { flex-wrap: wrap; margin-top: 24px; }
+}

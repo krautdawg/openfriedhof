@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/krautdawg/openfriedhof/security/policy
+    about: Bitte vertraulich melden, nicht als öffentliches Issue.
+  - name: Demo öffnen
+    url: https://openfriedhof.saas-killer.de/app/anmelden
+    about: OpenFriedhof ohne Installation ausprobieren.

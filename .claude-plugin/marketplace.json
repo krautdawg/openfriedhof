@@ -1,0 +1,17 @@
+{
+  "name": "openfriedhof",
+  "owner": {
+    "name": "OpenFriedhof",
+    "url": "https://github.com/krautdawg/openfriedhof"
+  },
+  "metadata": {
+    "description": "OpenFriedhof: graves, deadlines and fee notices for small cemeteries in Germany."
+  },
+  "plugins": [
+    {
+      "name": "openfriedhof",
+      "source": "./plugins/openfriedhof",
+      "description": "Connects Claude Code to an OpenFriedhof installation over MCP (OAuth sign-in) and adds three tasks: check deadlines, prepare a burial, draft a fee notice."
+    }
+  ]
+}

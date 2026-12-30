@@ -1,0 +1,100 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom, DESIGN.md · signature: the ground line */
+/* Burials and registers (lane l2): only what styles/friedhof.css does not have. */
+.burial .lead-in { max-width: 62ch; color: var(--ink-2); }
+.burial .check { font-size: var(--text-md); }
+.burial .check input { flex: none; width: 22px; height: 22px; }
+.burial .check.long { display: flex; align-items: flex-start; max-width: 62ch; padding-block: var(--s-2); }
+.burial .check.long input { margin-top: var(--s-1); }
+.burial .step-top:focus { outline: none; }
+.burial .agent-note { margin-bottom: var(--s-5); }
+.burial .step-body > .plain-set { gap: var(--s-6); max-width: none; }
+.burial .plain-set > .form { max-width: 760px; }
+.burial .step-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.burial .btn-final { border-color: var(--danger); }
+.ask-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-5); }
+.ask-row .field { width: 14rem; }
+.ask-row .seg legend { margin-bottom: var(--s-1); font-size: var(--text-sm); }
+.narrow-field { max-width: 26rem; }
+.picked-grave b { font: 600 var(--text-xl)/1.2 var(--font-display); }
+.picked-grave span { margin-left: var(--s-3); color: var(--ink-2); }
+.picked > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); min-height: var(--control-h); }
+.who-lies { margin: var(--s-3) 0 0; padding: 0; list-style: none; color: var(--ink-2); }
+/* Hits stand in the page, not above it: nothing below is covered on a phone. */
+.finder { max-width: 760px; }
+.finder-hits { margin: var(--s-3) 0 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.finder-hits li { border-bottom: 1px solid var(--line); }
+.finder-hits button { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); width: 100%; min-height: 56px; padding: var(--s-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.finder-hits button:hover { background: var(--surface-sunk); }
+.finder-hits button > span:not(.state) { flex: 1; color: var(--ink-2); }
+.finder-hits b { min-width: 6rem; }
+.plain-new { border: 0; margin: 0; }
+.plain-new legend { float: left; width: 100%; padding: 0; font-weight: 600; }
+
+.findings { margin: 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.finding { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--s-3); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.finding > svg { margin-top: var(--s-1); color: var(--ink-2); }
+.finding--missing > svg { color: var(--danger); }
+.finding--needs-decision > svg, .finding--warning > svg { color: var(--warn); }
+.finding p { max-width: 62ch; color: var(--ink-2); }
+.finding .linklike, .finding a { display: inline-flex; align-items: center; min-height: 44px; }
+.finding-do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); margin-top: var(--s-1); }
+.finding-do .linklike { min-height: 44px; }
+.quiet summary { min-height: 44px; font-weight: 600; cursor: pointer; }
+.quiet p { max-width: 75ch; color: var(--ink-2); }
+.will ul { margin: 0 0 var(--s-4); padding-left: 1.2em; max-width: 62ch; }
+.will li { margin-bottom: var(--s-1); }
+.sure { margin-top: var(--s-5); padding: var(--s-4); border: 1px solid var(--danger); border-radius: var(--radius); }
+.ticks { margin: 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.ticks li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); border-bottom: 1px solid var(--line); }
+.burial .hint { color: var(--ink-2); font-size: var(--text-sm); }
+
+/* Rows that turn into blocks on a phone */
+.stack { width: 100%; border-collapse: collapse; }
+.stack th, .stack td { padding: var(--s-3) var(--s-5) var(--s-3) 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: top; }
+.stack thead th { padding-block: var(--s-2); border-bottom: 3px solid var(--ink); color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+.stack tbody th a { display: inline-flex; align-items: center; min-height: 28px; font-weight: 600; }
+.stack small { display: flex; gap: var(--s-2); color: var(--ink-2); font-size: var(--text-sm); line-height: 1.3; }
+.stack .r { padding-right: 0; text-align: right; white-space: nowrap; }
+.fees { max-width: 860px; margin-block: var(--s-4); }
+.fees tfoot th, .fees tfoot td { border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 600; }
+.fees tfoot td { font: 600 var(--text-xl)/1.2 var(--font-display); }
+.search-box { max-width: 420px; }
+
+.burial .facts { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 3px solid var(--ink); }
+.burial .facts > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--s-4); padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.burial .facts dt { font-size: var(--text-sm); }
+.burial .facts dd { overflow-wrap: anywhere; }
+.burial .two h2 { margin-bottom: var(--s-3); }
+.was-now { display: grid; gap: var(--s-1); margin: 0; }
+.was-now > div { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+.was-now dt { color: var(--ink-2); }
+.was-now dd { margin: 0; }
+.was-now del { color: var(--ink-2); }
+.was-now ins { margin-left: var(--s-2); font-weight: 600; text-decoration: none; }
+.facts-stack { display: grid; gap: var(--s-6); align-content: start; }
+.entry-do { margin-top: var(--s-6); }
+.paper { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7); align-items: start; padding-top: var(--s-4); border-top: 3px solid var(--ink); }
+.paper h2 { margin-bottom: var(--s-2); }
+
+/* A name longer than its bar is cut off: on the ground beside it the light letters could not be read. */
+@media (min-width: 901px) { .burial .s:not(.s--sm) .s-t { display: block; overflow: hidden; line-height: var(--bar-h); text-overflow: ellipsis; } }
+@media (max-width: 900px) { .paper { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+@media (max-width: 760px) {
+  .stack, .stack tbody, .stack tfoot { display: block; }
+  .stack { border-top: 3px solid var(--ink); }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+  .stack th, .stack td, .fees tfoot th, .fees tfoot td { padding: 0; border: 0; }
+  .burials td { color: var(--ink-2); }
+  .burials td:nth-child(2) { color: var(--ink); text-align: right; }
+  .burials td:nth-child(2) small { justify-content: flex-end; }
+  .burials td:nth-child(n + 3) { grid-column: 1 / 3; }
+  .fees tbody td:nth-child(2) { grid-area: 2 / 1; color: var(--ink-2); }
+  .fees .r { grid-area: 1 / 2; }
+  .search-box { max-width: none; }
+  .ask-row .field { width: 100%; }
+  .burial .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .burial .step-nav .btn { flex: 1; }
+  .burial .step-nav .hint { flex-basis: 100%; }
+  .burial .page-actions .btn { flex: 1; }
+}

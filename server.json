@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.krautdawg/openfriedhof",
+  "title": "OpenFriedhof",
+  "description": "Graves, rest periods, burials and fee notices of a small cemetery in Germany. Reads and drafts.",
+  "repository": { "url": "https://github.com/krautdawg/openfriedhof", "source": "github" },
+  "websiteUrl": "https://github.com/krautdawg/openfriedhof/blob/main/docs/agents.md",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{host}/mcp",
+      "variables": {
+        "host": {
+          "description": "Host name of your OpenFriedhof installation, e.g. app.example.org. Public demo: openfriedhof.saas-killer.de",
+          "default": "openfriedhof.saas-killer.de",
+          "isRequired": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "openfriedhof",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to an OpenFriedhof installation over MCP (OAuth sign-in, no token in any file) and adds three tasks: check deadlines, prepare a burial, draft a fee notice.",
+  "author": {
+    "name": "OpenFriedhof",
+    "url": "https://github.com/krautdawg/openfriedhof"
+  },
+  "homepage": "https://github.com/krautdawg/openfriedhof/blob/main/docs/agents.md",
+  "repository": "https://github.com/krautdawg/openfriedhof",
+  "privacyPolicyUrl": "https://github.com/krautdawg/openfriedhof/blob/main/plugins/openfriedhof/README.md#datenschutz",
+  "license": "AGPL-3.0-only",
+  "userConfig": {
+    "instance_url": {
+      "type": "string",
+      "title": "Adresse Deiner Installation",
+      "description": "Die Adresse, unter der Deine App läuft, ohne /mcp. Zum Ausprobieren die Demo: https://openfriedhof.saas-killer.de",
+      "required": true
+    }
+  }
+}

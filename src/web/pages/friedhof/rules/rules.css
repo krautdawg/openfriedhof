@@ -1,0 +1,37 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom, DESIGN.md · signature: the ground line */
+/* /einstellungen/satzung: the statute as a list of lines, value beside source. */
+.rules { max-width: 62rem; }
+.rules-intro { margin-top: 0; max-width: 62ch; text-wrap: pretty; }
+.rules > .field { max-width: 30rem; margin-block: var(--s-5) var(--s-3); }
+.rules-of { margin-top: var(--s-4); font-weight: 600; }
+.rules-state { margin-block: var(--s-4) var(--s-6); padding: var(--s-4) var(--s-5); border: 1px solid var(--line-strong); background: var(--surface); }
+.rules-state.open { border-color: var(--warn); }
+.rules-state p { margin: 0 0 var(--s-3); max-width: 62ch; }
+.rules-state > :last-child { margin-bottom: 0; }
+.lacking { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin: 0; padding: 0; list-style: none; }
+.lacking a { display: inline-block; padding-block: var(--s-1); }
+
+.rule-group { margin-top: var(--s-7); scroll-margin-top: var(--s-6); }
+.rule-group .section-line { align-items: center; }
+.rule-group > p { margin: 0 0 var(--s-3); max-width: 62ch; }
+.rule-lines { margin: 0; border-top: 3px solid var(--ink); }
+.rule-lines > div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1.3fr); gap: var(--s-1) var(--s-5); padding-block: var(--s-3); border-bottom: 1px solid var(--line); align-items: baseline; }
+.rule-lines dd { margin: 0; font-weight: 600; }
+.rule-lines .lacks { color: var(--warn); }
+.rule-lines .none { color: var(--ink-2); font-weight: 400; }
+.rule-lines .from { color: var(--ink-2); font-size: var(--text-sm); font-weight: 400; }
+.rule-form { max-width: 44rem; padding-top: var(--s-4); border-top: 3px solid var(--ink); }
+.rule-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.rule-form legend { padding: 0; margin-bottom: var(--s-2); font-weight: 600; }
+.rule-form .hint { margin: var(--s-1) 0 0; color: var(--ink-2); font-size: var(--text-sm); }
+.rule-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--s-3) var(--s-4); }
+.rule-inputs > .field:has(.check) { grid-column: 1 / -1; }
+.rule-list > li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: stretch; gap: var(--s-4); }
+.rule-list b { font-size: var(--text-md); }
+.rule-list small { display: block; color: var(--ink-2); font-size: var(--text-sm); }
+.rule-notes { margin: var(--s-3) 0 0; padding-left: 1.2em; max-width: 68ch; }
+.rule-notes li + li { margin-top: var(--s-2); }
+
+@media (max-width: 760px) {
+  .rule-lines > div { grid-template-columns: minmax(0, 1fr); }
+}

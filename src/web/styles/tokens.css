@@ -1,0 +1,116 @@
+/* OpenFriedhof brand tokens. Same names as the chassis; drop-in for src/web/styles/tokens.css.
+   Look: a grave in section. Above the ground line heather (--recht: the right of use, and every action),
+   below it earth (--ruhe: the rest periods, and the rail).
+   Two themes, one set of names: light-dark(light, dark). Printing is always light.
+   Contrast: node contrast.mjs (figures are in DESIGN.md). */
+@import '@fontsource-variable/piazzolla';
+@import '@fontsource-variable/hanken-grotesk';
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --ground: light-dark(#eeedf1, #161214);          /* granite: page */
+  --surface: light-dark(#fcfbfd, #211b1e);         /* sheets, tables, inputs */
+  --surface-sunk: light-dark(#e1dfe5, #30282c);    /* hover rows, wells */
+  --rail: light-dark(#38281f, #2c2019);            /* earth: rail, landing below the line; keep in step with BRAND.themeColor */
+  --rail-raised: light-dark(#533e32, #493629);     /* current rail entry */
+  --rail-ink: light-dark(#f5eee9, #f3ebe6);
+  --rail-ink-muted: light-dark(#d3c3b8, #cfbfb4);
+
+  /* Ink */
+  --ink: light-dark(#221b1d, #f2ecee);
+  --ink-2: light-dark(#4a4044, #cdc1c6);
+  --ink-3: light-dark(#62565b, #b0a3a9);           /* meta, placeholders */
+  --ink-inverse: light-dark(#fcfbfd, #221b1d);
+  --ink-inverse-2: light-dark(#d3cacf, #4a4044);
+  --line: light-dark(#d2ced6, #43383e);            /* hairlines between rows */
+  --line-strong: light-dark(#82767c, #95878d);     /* control borders */
+
+  --scrim: light-dark(rgb(34 27 29 / 0.4), rgb(0 0 0 / 0.6));
+
+  /* White plate with dark print in both themes: signature field, QR code, paper preview */
+  --plate: #fcfbfd;
+  --plate-ink: #221b1d;
+
+  /* Action: primary buttons, links, focus, current selection. Heather, because every action happens above the line */
+  --accent: light-dark(#84295f, #eba9cb);
+  --accent-hover: light-dark(#651c48, #f6cbe0);
+  --accent-ink: light-dark(#fcfbfd, #3a0c27);
+  --accent-soft: light-dark(#f3e0eb, #4b2139);
+  --focus: light-dark(#84295f, #eba9cb);
+  --focus-on-inverse: light-dark(#eba9cb, #84295f);
+  --focus-on-rail: #eba9cb;                        /* focus ring on the earth field */
+
+  /* The ground line (signature): right of use above, rest periods below */
+  --recht: light-dark(#84295f, #eba9cb);
+  --recht-ink: light-dark(#fcfbfd, #3a0c27);
+  --ruhe: light-dark(#624a3c, #cdae96);
+  --ruhe-ink: light-dark(#fcfbfd, #2c2019);
+  --ruhe-on-rail: light-dark(#dcbca2, #cdae96);    /* rest bar on the earth field */
+  --ruhe-on-rail-ink: #2c2019;
+
+  /* State */
+  --ok: light-dark(#2a6340, #90d1a5);
+  --ok-soft: light-dark(#dff0e4, #1c3526);
+  --warn: light-dark(#8a4200, #f5b471);            /* a gap or an unclear date */
+  --warn-soft: light-dark(#fbe8d5, #40290f);
+  --danger: light-dark(#a61d1d, #ff9a8c);
+  --danger-soft: light-dark(#fae4e2, #481c18);
+  --demo: light-dark(#e6d673, #c9b750);            /* lichen: demo banner only */
+  --demo-ink: #2a2405;
+
+  /* Line colours (status and accents) */
+  --court-blau: light-dark(#2f5d94, #8db8e8);
+  --court-gruen: light-dark(#2a6340, #90d1a5);
+  --court-rot: light-dark(#a61d1d, #ff9a8c);
+  --court-gelb: light-dark(#8f7600, #dcc64e);
+  --court-orange: light-dark(#a64f00, #f5b471);
+  --court-tuerkis: light-dark(#1c6b70, #76c7cb);
+  --court-grau: light-dark(#62565b, #b0a3a9);
+  --court-schwarz: light-dark(#221b1d, #f2ecee);
+
+  /* Type */
+  --font-text: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-display: 'Piazzolla Variable', 'Piazzolla', Georgia, serif;
+  --text-xs: 0.9375rem;   /* 15px axis years, tab bar */
+  --text-sm: 1rem;        /* 16px table heads, second lines */
+  --text-md: 1.125rem;    /* 18px body */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.625rem;    /* 26px section heads */
+  --text-2xl: clamp(2rem, 1.5rem + 1.7vw, 2.75rem);    /* page titles: 32 to 44px */
+  --text-date: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);   /* the last protected day */
+  --leading: 1.5;
+
+  /* Space: 8px grid, 4px half step */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --radius: 2px;
+  --control-h: 48px;
+  --rail-w: 256px;
+  --rail-w-collapsed: 72px;
+  --sheet-w: min(600px, 100vw);
+  --shadow-sheet: -12px 0 32px light-dark(rgb(34 27 29 / 0.14), rgb(0 0 0 / 0.5)), 0 0 0 1px light-dark(transparent, #43383e);
+  --shadow-pop: 0 12px 32px light-dark(rgb(34 27 29 / 0.2), rgb(0 0 0 / 0.55)), 0 0 0 1px light-dark(transparent, #43383e);
+
+  /* Ground line sizes */
+  --line-w: 3px;
+  --bar-h: 40px;
+  --bar-h-sm: 12px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+/* Paper stays paper: prints use the light values whatever the screen shows. */
+@media print { :root, :root[data-theme] { color-scheme: light; } }
